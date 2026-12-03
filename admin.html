@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174d3d"><title>پنل مدیریت | حسینیه بیت‌العباس (ع)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{background:#f5f8f5}.panel-wrap{max-width:1050px;margin:38px auto;padding:0 18px}.panel-head,.panel-card{background:#fff;border:1px solid #e3ece5;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 8px 25px #173e2a08}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.panel-head h1{font-size:23px;margin:0;color:#174d3d}.panel-head p,.hint{font-size:12px;color:#7b8b80;margin:4px 0 0}
+    .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#40594a}
+    input,select,textarea{font:inherit;border:1px solid #dce7df;border-radius:9px;padding:11px;background:#fff;color:#263b2f;width:100%;font-size:13px}textarea{min-height:100px;resize:vertical}
+    .actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:15px}.btn.secondary{background:#edf4ef;color:#245d43}.btn.danger{background:#fff0ef;color:#a23e37;border:1px solid #f0d5d2}
+    .notice{font-size:12px;padding:10px 12px;border-radius:9px;background:#f1f6f2;color:#315c43;margin-top:12px;white-space:pre-wrap}.notice.error{background:#fff1ef;color:#a13d35}
+    .item-row{display:flex;justify-content:space-between;gap:15px;align-items:center;border-top:1px solid #edf1ed;padding:13px 0}.item-row:first-child{border-top:0}.item-row b{font-size:13px}.item-row small{display:block;color:#839087;font-size:10px}
+    .hidden{display:none!important}.tag{font-size:10px;background:#edf4ef;padding:3px 8px;border-radius:20px;color:#37664b}
+    @media(max-width:650px){.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel-head{align-items:flex-start;flex-direction:column}.item-row{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="topline"><div class="container topinner"><span>مدیریت وب‌سایت حسینیه بیت‌العباس (ع)</span><a href="./">بازگشت به سایت ↗</a></div></div>
+  <main class="panel-wrap">
+    <section class="panel-head"><div><h1>پنل مدیریت محتوا</h1><p>ورود فقط برای حسابی که در جدول admins ثبت شده باشد مجاز است.</p></div><a class="btn outline" href="./">مشاهده سایت</a></section>
+    <section class="panel-card" id="loginCard">
+      <h2 style="font-size:18px;margin-top:0">ورود مدیر</h2>
+      <div class="field-grid">
+        <div class="field"><label for="email">ایمیل</label><input id="email" type="email" autocomplete="username" placeholder="ایمیل حساب مدیر"></div>
+        <div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور"></div>
+      </div>
+      <div class="actions"><button class="btn primary" id="loginBtn">ورود به پنل</button></div>
+      <div class="notice" id="loginMsg">برای ورود از همان حسابی استفاده کنید که در Supabase ساخته‌اید.</div>
+    </section>
+
+    <section class="panel-card hidden" id="dashboard">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+        <div><h2 style="font-size:18px;margin:0">مدیریت محتوا</h2><p class="hint" id="whoami"></p></div>
+        <button class="btn secondary" id="logoutBtn">خروج امن</button>
+      </div>
+      <hr style="border:0;border-top:1px solid #edf1ed;margin:18px 0">
+      <h3 style="font-size:15px;margin:0 0 13px" id="formTitle">افزودن محتوای جدید</h3>
+      <form id="contentForm">
+        <input type="hidden" id="editId">
+        <input type="hidden" id="oldPath">
+        <div class="field-grid">
+          <div class="field"><label for="kind">نوع محتوا</label><select id="kind"><option value="announcement">اطلاعیه</option><option value="audio">فایل صوتی</option><option value="image">تصویر</option><option value="video">ویدئو (فایل)</option></select></div>
+          <div class="field"><label for="category">دسته‌بندی / مناسبت</label><input id="category" placeholder="مثلاً محرم، فاطمیه، اطلاعیه"></div>
+          <div class="field full"><label for="title">عنوان</label><input id="title" required maxlength="180" placeholder="عنوان محتوا"></div>
+          <div class="field full"><label for="body">توضیحات</label><textarea id="body" placeholder="توضیحات یا متن اطلاعیه"></textarea></div>
+          <div class="field full"><label for="mediaFile">فایل (برای صوت، تصویر و ویدئو؛ برای اطلاعیه اختیاری)</label><input id="mediaFile" type="file" accept="image/*,audio/*,video/*,.pdf"></div>
+          <div class="field full"><label><input id="published" type="checkbox" checked style="width:auto;margin-left:7px"> انتشار عمومی</label><small class="hint">اگر تیک را بردارید، محتوا فقط در پنل مدیر ذخیره می‌شود.</small></div>
+        </div>
+        <div class="actions"><button class="btn primary" type="submit" id="saveBtn">ذخیره محتوا</button><button class="btn secondary hidden" type="button" id="cancelEdit">لغو ویرایش</button></div>
+      </form>
+      <div class="notice" id="formMsg">فایل‌های بارگذاری‌شده در Storage و اطلاعات محتوا در جدول content ذخیره می‌شوند.</div>
+      <hr style="border:0;border-top:1px solid #edf1ed;margin:22px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 style="font-size:15px;margin:0">فهرست محتواها</h3><button class="btn secondary" id="refreshBtn">به‌روزرسانی فهرست</button></div>
+      <div id="contentList" style="margin-top:12px"><p class="hint">در حال دریافت اطلاعات...</p></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script src="admin.js"></script>
+</body></html>
